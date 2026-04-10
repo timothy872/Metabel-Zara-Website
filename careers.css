@@ -1,0 +1,11 @@
+.job-card {
+  background: var(--card);
+  padding: 30px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+  transition: 0.3s;
+}
+
+.job-card:hover {
+  transform: translateY(-5px);
+}

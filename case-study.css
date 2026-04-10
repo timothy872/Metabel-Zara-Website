@@ -1,0 +1,25 @@
+.case-hero {
+  height: 60vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+
+.case-block {
+  max-width: 800px;
+  margin: 60px auto;
+  text-align: center;
+}
+
+.case-block img {
+  width: 100%;
+  border-radius: 15px;
+  margin-top: 20px;
+}
+
+.highlight {
+  background: var(--primary);
+  padding: 40px;
+  border-radius: 20px;
+}

@@ -1,0 +1,148 @@
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 60px;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+}
+
+.logo-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-logo {
+  height: 45px;
+}
+
+.company-name {
+  font-weight: 800;
+  color: var(--primary);
+  font-family: 'Montserrat', sans-serif;
+}
+
+.main-nav {
+  display: flex;
+  gap: 30px;
+}
+
+.main-nav a {
+  color: #fff;
+  font-weight: 500;
+  position: relative;
+  transition: 0.3s;
+}
+
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  left: 0;
+  bottom: -5px;
+  transition: 0.3s;
+}
+
+.main-nav a:hover::after {
+  width: 100%;
+}
+
+.cta-nav {
+  background: var(--primary);
+  padding: 8px 18px;
+  border-radius: 20px;
+}
+
+.hamburger {
+  display: none;
+  font-size: 24px;
+  color: #fff;
+  cursor: pointer;
+}
+
+@media(max-width:768px){
+  .main-nav {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 80px;
+    right: 20px;
+    background: #111;
+    padding: 20px;
+    border-radius: 10px;
+  }
+
+  .main-nav.active {
+    display: flex;
+  }
+
+  .hamburger {
+    display: block;
+  }
+}
+
+
+/* =========================
+   MOBILE MENU TOGGLE
+========================= */
+
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    z-index: 2000;
+}
+
+.menu-toggle span {
+    width: 28px;
+    height: 2px;
+    background: #fff;
+    transition: 0.3s ease;
+}
+
+/* ACTIVE ANIMATION */
+.menu-toggle.active span:nth-child(1) {
+    transform: rotate(45deg) translateY(6px);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+    transform: rotate(-45deg) translateY(-6px);
+}
+
+/* MOBILE NAV */
+@media (max-width: 900px) {
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .main-nav {
+        position: absolute;
+        top: 80px;
+        right: 20px;
+        background: rgba(10,10,10,0.95);
+        backdrop-filter: blur(10px);
+        flex-direction: column;
+        width: 220px;
+        padding: 20px;
+        border-radius: 12px;
+
+        display: none;
+    }
+
+    .main-nav.active {
+        display: flex;
+    }
+}

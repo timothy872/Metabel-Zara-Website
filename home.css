@@ -1,0 +1,287 @@
+/* =========================
+   DARK DAR AJA HOMEPAGE (CLEAN FIXED VERSION)
+========================= */
+
+/* RESET SAFETY */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* FULLSCREEN LAYOUT */
+.home-screen {
+    position: relative;
+    width: 100%;
+    height: calc(100vh - 90px);
+    display: flex;
+    overflow: hidden;
+    perspective: 1200px;
+}
+
+/* =========================
+   LEFT SIDE (TEXT)
+========================= */
+.hero-left {
+    width: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 60px;
+    background: #0b0b0b;
+    position: relative;
+    z-index: 10;
+
+    animation: leftReveal 1s ease forwards;
+}
+
+.hero-content {
+    max-width: 500px;
+}
+
+/* HERO TEXT (CLEAN SINGLE ANIMATION ONLY) */
+.hero-content h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 20px;
+    line-height: 1.2;
+
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 1s ease forwards;
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    color: #aaa;
+    margin-bottom: 30px;
+
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 1s ease forwards;
+    animation-delay: 0.2s;
+}
+
+/* CTA BUTTON */
+.cta-btn {
+    display: inline-block;
+    padding: 14px 32px;
+    background: var(--primary);
+    color: #fff;
+    border-radius: 30px;
+    transition: 0.3s ease;
+    position: relative;
+    overflow: hidden;
+
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 1s ease forwards;
+    animation-delay: 0.4s;
+}
+
+.cta-btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 25px rgba(236, 28, 55, 0.4);
+}
+
+/* CTA SHINE EFFECT */
+.cta-btn::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.15);
+    transition: 0.4s;
+}
+
+.cta-btn:hover::after {
+    left: 100%;
+}
+
+/* =========================
+   RIGHT SIDE (VIDEO)
+========================= */
+.hero-right {
+    width: 50%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+
+    animation: rightReveal 1s ease forwards;
+}
+
+.hero-right video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    transform: scale(1.1);
+    animation: zoomVideo 12s ease-in-out infinite alternate;
+
+    filter: contrast(1.05) saturate(1.1);
+}
+
+/* =========================
+   LOGO STRIP (CLEAN + FIXED LOOP)
+========================= */
+
+.logo-strip {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    padding: 18px 0;
+
+    /* NEW: subtle premium gray glass */
+    background: rgba(20, 20, 20, 0.75);
+
+    backdrop-filter: blur(10px);
+
+    z-index: 20;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* LOGO TRACK */
+.logo-track {
+    display: flex;
+    align-items: center;
+    gap: 100px;
+    width: max-content;
+
+    animation: scrollLogos 30s linear infinite;
+}
+
+/* LOGOS */
+.logo-track img {
+    height: 45px;
+    opacity: 0.7;
+    transition: 0.3s ease;
+}
+
+.logo-track img:hover {
+    opacity: 1;
+    transform: scale(1.08);
+}
+
+/* =========================
+   ANIMATIONS (ONLY ONCE)
+========================= */
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes leftReveal {
+    from {
+        opacity: 0;
+        transform: translateX(-60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes rightReveal {
+    from {
+        opacity: 0;
+        transform: translateX(60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes zoomVideo {
+    from {
+        transform: scale(1.1);
+    }
+    to {
+        transform: scale(1.2);
+    }
+}
+
+@keyframes scrollLogos {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* =========================
+   TABLET
+========================= */
+@media (max-width: 1024px) {
+
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero-left {
+        padding: 60px 40px;
+    }
+
+    .logo-track {
+        gap: 70px;
+    }
+}
+
+/* =========================
+   MOBILE
+========================= */
+@media (max-width: 900px) {
+
+    body {
+        overflow: auto;
+    }
+
+    .home-screen {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .hero-left,
+    .hero-right {
+        width: 100%;
+    }
+
+    .hero-left {
+        padding: 40px 25px;
+        text-align: center;
+    }
+
+    .hero-content h1 {
+        font-size: 2.2rem;
+    }
+
+    .hero-content p {
+        font-size: 1rem;
+    }
+
+    .hero-right video {
+        height: 300px;
+    }
+
+    .logo-strip {
+        position: relative;
+    }
+
+    .logo-track {
+        gap: 40px;
+        animation: scrollLogos 20s linear infinite;
+    }
+
+    .logo-track img {
+        height: 35px;
+    }
+}
